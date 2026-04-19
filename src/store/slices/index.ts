@@ -17,3 +17,36 @@ export { default as reactionButtonsReducer, resetReactionButtons, setReactionBut
 export { default as themeReducer, setTheme } from './themeSlice'
 export { default as shareReducer, toggleSharePopup } from './shareSlice'
 export type { ReactionButtonsState } from './reactionButtonsSlice'
+export {
+  default as trainingReducer,
+  ERROR_COLOR,
+  INTRODUCTORY_MAX_DIFFICULTY,
+  XP_BAR_MAX,
+  setPersonas,
+  setQuestions,
+  setActivePersona,
+  setActiveQuestionId,
+  setEvaluationResult,
+  setProgress,
+  incrementEvaluationsCount,
+  setLoadingPersonas,
+  setLoadingQuestions,
+  setEvaluating,
+  setTrainingError,
+  resetTrainingState,
+} from './trainingSlice'
+export type { TrainingState } from './trainingSlice'
+export {
+  default as conversationReducer,
+  setConversation,
+  addTraineeMessage,
+  appendStreamToken,
+  finalizePersonaMessage,
+  setStreaming,
+  setFinalized,
+  setConversationEvaluation,
+  setNonStreaming,
+  setConversationError,
+  resetConversation,
+} from './conversationSlice'
+export type { ConversationState } from './conversationSlice'

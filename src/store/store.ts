@@ -3,6 +3,7 @@ import { Action, combineReducers, configureStore, ThunkAction, ThunkDispatch } f
 import {
   authReducer,
   chatReducer,
+  conversationReducer,
   informationPopupReducer,
   inputFullModeReducer,
   loadAuthState,
@@ -10,6 +11,7 @@ import {
   shareReducer,
   sideMenuReducer,
   themeReducer,
+  trainingReducer,
 } from './slices'
 
 const rootReducer = combineReducers({
@@ -21,7 +23,8 @@ const rootReducer = combineReducers({
   theme: themeReducer,
   share: shareReducer,
   input: inputFullModeReducer,
-  // Add other reducers here...
+  training: trainingReducer,
+  conversation: conversationReducer,
 })
 
 const initStore = async () => {

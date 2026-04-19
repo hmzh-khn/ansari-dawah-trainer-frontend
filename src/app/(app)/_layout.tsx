@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { MenuDrawer } from '@/components/menu'
-import { Redirect, Slot } from 'expo-router'
+import { Redirect, Slot, usePathname } from 'expo-router'
 import RootImageBackground from '@/components/RootImageBackground'
 import KeyboardHandler from '@/components/KeyboardHandler'
 
@@ -16,11 +16,15 @@ import KeyboardHandler from '@/components/KeyboardHandler'
 export const AppLayout = () => {
   // Hook to check authentication status
   const { isAuthenticated, accessToken } = useAuth()
+  const pathname = usePathname()
+  const isTrainingRoute = pathname.startsWith('/training')
 
   const showFooter = true
 
   if (!isAuthenticated || !accessToken) {
-    return <Redirect href='/welcome' />
+    if (!isTrainingRoute) {
+      return <Redirect href='/welcome' />
+    }
   }
 
   return (
@@ -28,11 +32,15 @@ export const AppLayout = () => {
       <MenuDrawer>
         <View className='flex-1'>
           <Header />
-          <View className='flex-1'>
-            <View className={'flex-grow justify-center items-center self-center'}>
+          <View className='flex-1 overflow-hidden'>
+            <View
+              className={
+                isTrainingRoute ? 'flex-1 w-full overflow-hidden' : 'flex-grow justify-center items-center self-center'
+              }
+            >
               <Slot />
-              {showFooter && <Footer />}
-              <KeyboardHandler />
+              {!isTrainingRoute && showFooter && <Footer />}
+              {!isTrainingRoute && <KeyboardHandler />}
             </View>
           </View>
         </View>

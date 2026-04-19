@@ -10,3 +10,5 @@ export {
   fetchSharedThread,
   getShareThreadId,
 } from './chatActions'
+export { fetchPersonas, fetchQuestions, submitAnswer, fetchProgress } from './trainingActions'
+export { startConversation, sendTurn } from './conversationActions'
