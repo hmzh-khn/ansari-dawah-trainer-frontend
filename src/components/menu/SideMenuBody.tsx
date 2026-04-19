@@ -2,10 +2,9 @@ import { AddIcon, LogoRoundIcon, MenuIcon } from '@/components/svg'
 import { useAuth, useDirection, useScreenInfo } from '@/hooks'
 import { AppDispatch, RootState, fetchThreads, toggleSideMenu } from '@/store'
 import React, { useEffect, useState } from 'react'
-import { Pressable, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Pressable, Text, View } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
-import { useRouter } from 'expo-router'
+import { usePathname, useRouter } from 'expo-router'
 import ActionButtons from '../ActionButtons'
 import { ThreadsList } from '../threads'
 import NameContainer from './NameContainer'
@@ -17,6 +16,8 @@ const SideMenuBody: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false)
   const theme = useSelector((state: RootState) => state.theme.theme)
   const isSideMenuOpened = useSelector((state: RootState) => state.sideMenu.isOpen)
+  const pathname = usePathname()
+  const isTrainingActive = pathname.startsWith('/training')
   const dispatch = useDispatch<AppDispatch>()
 
   useEffect(() => {
@@ -68,6 +69,24 @@ const SideMenuBody: React.FC = () => {
           </Pressable>
         </View>
       </View>
+      {/* Practice Mode Link */}
+      <Pressable
+        onPress={() => {
+          if (isMobile) togglePopup()
+          router.push('/training')
+        }}
+        className='w-full px-4 py-3 rounded-lg'
+        style={{
+          backgroundColor: isTrainingActive
+            ? theme.buttonPrimaryBackground + '30'
+            : theme.buttonPrimaryBackground + '15',
+        }}
+      >
+        <Text className='text-sm font-semibold' style={{ color: theme.buttonPrimaryBackground }}>
+          Practice Mode
+        </Text>
+      </Pressable>
+
       <View
         className={`flex-1 w-full rounded-none p-4 py-2 items-start elevation-5 gap-4 flex-grow overflow-y-auto ${
           isHovered || isMobile ? 'scrollbar-thin' : ''
